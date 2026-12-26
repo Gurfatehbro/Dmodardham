@@ -84,17 +84,17 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Damodar Dham — Rampura, Nathdwara, Rajasthan",
     description:
-      "Rated 4.1★ by 1,897 guests. Temple-Board rooms from ₹450, Standard / Deluxe A/C ₹2,500, Suite / 2-Bedroom Suite ₹4,000, and Family Room ₹5,000 near Shrinathji Temple.",
+      "Rated 4.1★ by 1,897 guests. Standard Room ₹2,500, Deluxe ₹3,000, Super Deluxe ₹3,500, Suite ₹4,000 & Family Room ₹5,000 near Shrinathji Temple.",
     url: SITE_URL,
     siteName: "Damodar Dham",
     locale: "en_IN",
     type: "website",
     images: [
       {
-        url: "/images/haveli-courtyard.jpg",
+        url: "/images/damodar-dham-hero-hd.jpg",
         width: 1200,
         height: 630,
-        alt: "Damodar Dham courtyard in Rampura, Nathdwara near Shrinathji Temple",
+        alt: "Damodar Dham building facade in Rampura, Nathdwara near Shrinathji Temple",
       },
     ],
   },
@@ -102,8 +102,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Damodar Dham — Pilgrim & Heritage Stay in Nathdwara",
     description:
-      "Rated 4.1★ by 1,897 guests. Rooms from ₹450 — Standard / Deluxe A/C ₹2,500, Suite ₹4,000 & Family Room ₹5,000 near Shrinathji Temple.",
-    images: ["/images/haveli-courtyard.jpg"],
+      "Rated 4.1★ by 1,897 guests. Rooms from ₹2,500 to ₹5,000 (Standard, Deluxe, Super Deluxe, Suite & Family) near Shrinathji Temple.",
+    images: ["/images/damodar-dham-hero-hd.jpg"],
   },
   robots: {
     index: true,
@@ -134,9 +134,10 @@ const jsonLdHotel = {
   url: SITE_URL,
   hasMap: GOOGLE_MAPS_URL,
   image: [
-    `${SITE_URL}/images/haveli-courtyard.jpg`,
+    `${SITE_URL}/images/damodar-dham-hero-hd.jpg`,
+    `${SITE_URL}/images/damodar-dham-lobby.jpg`,
     `${SITE_URL}/images/standard-room.jpg`,
-    `${SITE_URL}/images/suite-warm.jpg`,
+    `${SITE_URL}/images/family-room.jpg`,
   ],
   address: {
     "@type": "PostalAddress",
@@ -146,7 +147,7 @@ const jsonLdHotel = {
     postalCode: "313301",
     addressCountry: "IN",
   },
-  priceRange: "₹450 – ₹5,000",
+  priceRange: "₹2,500 – ₹5,000",
   currenciesAccepted: "INR",
   checkinTime: "12:00",
   checkoutTime: "11:00",
@@ -166,29 +167,36 @@ const jsonLdHotel = {
   makesOffer: [
     {
       "@type": "Offer",
-      name: "Standard / Deluxe A/C Room (~248–250 sq ft)",
+      name: "Standard Room",
       price: "2500",
       priceCurrency: "INR",
       availability: "https://schema.org/InStock",
     },
     {
       "@type": "Offer",
-      name: "Family Room (A/C with Extra Bedding)",
-      price: "5000",
+      name: "Deluxe Room",
+      price: "3000",
       priceCurrency: "INR",
       availability: "https://schema.org/InStock",
     },
     {
       "@type": "Offer",
-      name: "Suite / 2-Bedroom Suite (~549–550 sq ft)",
+      name: "Super Deluxe",
+      price: "3500",
+      priceCurrency: "INR",
+      availability: "https://schema.org/InStock",
+    },
+    {
+      "@type": "Offer",
+      name: "Suite Room",
       price: "4000",
       priceCurrency: "INR",
       availability: "https://schema.org/InStock",
     },
     {
       "@type": "Offer",
-      name: "Temple-Board Tariff Listings",
-      price: "450",
+      name: "Family Room",
+      price: "5000",
       priceCurrency: "INR",
       availability: "https://schema.org/InStock",
     },

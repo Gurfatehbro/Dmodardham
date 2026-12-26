@@ -109,14 +109,14 @@ export function DamodarDhamSite() {
   const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null);
 
   const [bookingOpen, setBookingOpen] = useState(false);
-  const [modalRoomId, setModalRoomId] = useState<RoomId>("standard-deluxe-ac");
+  const [modalRoomId, setModalRoomId] = useState<RoomId>("standard");
   const [modalRateId, setModalRateId] = useState<string | undefined>(undefined);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [alertEmail, setAlertEmail] = useState("");
   const [trackingHotel, setTrackingHotel] = useState(false);
 
-  const openBooking = (roomId: RoomId = "standard-deluxe-ac", rateId?: string) => {
+  const openBooking = (roomId: RoomId = "standard", rateId?: string) => {
     setModalRoomId(roomId);
     setModalRateId(rateId || `rate-${roomId}`);
     setBookingOpen(true);
@@ -153,7 +153,7 @@ export function DamodarDhamSite() {
     setAlertEmail("");
   };
 
-  const lowestRate = 450;
+  const lowestRate = 2500;
 
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-gold/30 overflow-x-clip">
@@ -225,7 +225,7 @@ export function DamodarDhamSite() {
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
-              onClick={() => openBooking("standard-deluxe-ac")}
+              onClick={() => openBooking("standard")}
               className="hidden sm:inline-flex items-center gap-2 rounded-lg gradient-saffron px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-gold hover:opacity-95 transition cursor-pointer whitespace-nowrap"
             >
               Reserve Room
@@ -260,11 +260,11 @@ export function DamodarDhamSite() {
                     type="button"
                     onClick={() => {
                       setMobileMenuOpen(false);
-                      openBooking("temple-board");
+                      openBooking("standard");
                     }}
                     className="mt-4 w-full rounded-lg gradient-saffron py-3 text-sm font-bold text-white shadow-gold cursor-pointer"
                   >
-                    Reserve Room · From ₹450
+                    Reserve Room · From ₹2,500
                   </button>
                 </nav>
               </SheetContent>
@@ -276,8 +276,8 @@ export function DamodarDhamSite() {
       {/* Full-Bleed Royal Hero Section */}
       <section className="relative min-h-[78vh] sm:min-h-[82vh] flex flex-col justify-center overflow-hidden">
         <Image
-          src="/images/haveli-courtyard.jpg"
-          alt="Damodar Dham Rajasthani heritage courtyard architecture in Nathdwara"
+          src="/images/damodar-dham-hero-hd.jpg"
+          alt="Damodar Dham building facade in Rampura, Nathdwara, Rajasthan"
           fill
           priority
           sizes="100vw"
@@ -314,7 +314,7 @@ export function DamodarDhamSite() {
             <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 max-w-sm sm:max-w-none mx-auto">
               <button
                 type="button"
-                onClick={() => openBooking("temple-board")}
+                onClick={() => openBooking("standard")}
                 className="rounded-lg gradient-gold px-7 py-3 text-sm font-bold text-deep shadow-gold hover:brightness-105 active:scale-[0.99] transition cursor-pointer tabular-nums"
               >
                 Reserve Your Stay · From ₹{lowestRate.toLocaleString("en-IN")}
@@ -403,14 +403,15 @@ export function DamodarDhamSite() {
                 <label className="lg:col-span-2 space-y-1 text-xs font-bold uppercase tracking-wider text-primary">
                   <span>Room Type</span>
                   <select
-                    value={roomFilter === "all" ? "standard-deluxe-ac" : roomFilter}
+                    value={roomFilter === "all" ? "standard" : roomFilter}
                     onChange={(e) => setRoomFilter(e.target.value as RoomId)}
                     className="w-full rounded-lg border border-gold/40 bg-white px-3 py-2.5 text-sm font-medium text-foreground focus:border-primary focus:outline-none"
                   >
-                    <option value="standard-deluxe-ac">Standard / Deluxe A/C (₹2,500)</option>
-                    <option value="family-room">Family Room (₹5,000)</option>
-                    <option value="suite-2br">Suite / 2-Bedroom (₹4,000)</option>
-                    <option value="temple-board">Temple-Board Tariff (₹450)</option>
+                    <option value="standard">Standard Room (₹2,500)</option>
+                    <option value="deluxe">Deluxe Room (₹3,000)</option>
+                    <option value="super-deluxe">Super Deluxe (₹3,500)</option>
+                    <option value="suite">Suite Room (₹4,000)</option>
+                    <option value="family">Family Room (₹5,000)</option>
                   </select>
                 </label>
 
@@ -418,7 +419,7 @@ export function DamodarDhamSite() {
                   <button
                     type="button"
                     onClick={() =>
-                      openBooking(roomFilter === "all" ? "standard-deluxe-ac" : roomFilter)
+                      openBooking(roomFilter === "all" ? "standard" : roomFilter)
                     }
                     className="w-full rounded-lg gradient-saffron py-2.5 px-4 text-sm font-bold text-white shadow-md hover:opacity-95 transition cursor-pointer"
                   >
@@ -438,9 +439,9 @@ export function DamodarDhamSite() {
                   Free cancellation only
                 </label>
                 <div className="flex flex-wrap items-center gap-3 text-[11px] sm:text-xs font-medium text-muted-foreground">
-                  <span>4 Categories: <strong className="text-foreground">A/C, Suite, Family & Board</strong></span>
+                  <span>5 Categories: <strong className="text-foreground">Standard to Family</strong></span>
                   <span className="hidden sm:inline">·</span>
-                  <span className="text-primary font-semibold tabular-nums">Rates from ₹450 / night</span>
+                  <span className="text-primary font-semibold tabular-nums">Rates: ₹2,500 – ₹5,000 / night</span>
                 </div>
               </div>
             </div>
@@ -453,7 +454,7 @@ export function DamodarDhamSite() {
         <div className="mx-auto max-w-7xl px-4 text-center text-xs font-medium text-foreground/90 flex flex-wrap items-center justify-center gap-2">
           <span className="font-bold text-primary">Room Tariffs:</span>
           <span>
-            <strong>Temple-Board ₹450</strong> · <strong>Standard / Deluxe A/C ₹2,500</strong> · <strong>Suite / 2-Bedroom ₹4,000</strong> · <strong>Family Room ₹5,000</strong> per night.
+            <strong>Standard ₹2,500</strong> · <strong>Deluxe ₹3,000</strong> · <strong>Super Deluxe ₹3,500</strong> · <strong>Suite ₹4,000</strong> · <strong>Family ₹5,000</strong> / night.
           </span>
           <a
             href={GOOGLE_MAPS_URL}
@@ -496,7 +497,7 @@ export function DamodarDhamSite() {
                 "1 km from State Highway 49",
                 "Indoor parking & car cleaning",
                 "Respected, helpful staff",
-                "A/C, Family, 2-Bedroom Suite & Board stays",
+                "Standard, Deluxe, Super Deluxe, Suite & Family",
               ].map((point) => (
                 <div
                   key={point}
@@ -538,8 +539,8 @@ export function DamodarDhamSite() {
           <div className="lg:col-span-6">
             <div className="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-gold/40 aspect-[4/3]">
               <Image
-                src="/images/heritage-arch.jpg"
-                alt="Historic carved marble pavilions and Torana near Nathdwara Rajsamand Lake"
+                src="/images/damodar-dham-lobby.jpg"
+                alt="Damodar Dham entrance and lift lobby in Nathdwara with Shrinathji portrait"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
@@ -713,11 +714,12 @@ export function DamodarDhamSite() {
             <div className="mt-6 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap sm:justify-center">
               {(
                 [
-                  { id: "all", label: "All Categories (4)" },
-                  { id: "standard-deluxe-ac", label: "Standard / Deluxe A/C · ₹2,500" },
-                  { id: "family-room", label: "Family Room · ₹5,000" },
-                  { id: "suite-2br", label: "Suite / 2-Bedroom · ₹4,000" },
-                  { id: "temple-board", label: "Temple-Board · ₹450" },
+                  { id: "all", label: "All Rooms (5)" },
+                  { id: "standard", label: "Standard · ₹2,500" },
+                  { id: "deluxe", label: "Deluxe · ₹3,000" },
+                  { id: "super-deluxe", label: "Super Deluxe · ₹3,500" },
+                  { id: "suite", label: "Suite · ₹4,000" },
+                  { id: "family", label: "Family · ₹5,000" },
                 ] as const
               ).map((tab) => (
                 <button
@@ -741,7 +743,9 @@ export function DamodarDhamSite() {
             className={`mt-8 sm:mt-12 grid gap-6 sm:gap-8 mx-auto ${
               filteredRooms.length === 1
                 ? "max-w-xl"
-                : "md:grid-cols-2 max-w-5xl"
+                : filteredRooms.length === 2
+                  ? "md:grid-cols-2 max-w-5xl"
+                  : "md:grid-cols-2 lg:grid-cols-3"
             }`}
           >
             {filteredRooms.map((room) => (
@@ -1380,10 +1384,11 @@ export function DamodarDhamSite() {
               </div>
               <ul className="space-y-2.5 text-sm text-foreground/85">
                 {[
-                  "Standard / Deluxe A/C Room (~248–250 sq ft) — ₹2,500 / night",
-                  "Family Room (A/C with extra bedding) — ₹5,000 / night",
-                  "Suite / 2-Bedroom Suite (~549–550 sq ft) — ₹4,000 / night",
-                  "Temple-Board Tariff Listings — ₹450 / night",
+                  "Standard Room — ₹2,500 / night",
+                  "Deluxe Room — ₹3,000 / night",
+                  "Super Deluxe — ₹3,500 / night",
+                  "Suite Room — ₹4,000 / night",
+                  "Family Room — ₹5,000 / night",
                 ].map((line) => (
                   <li key={line} className="flex items-start gap-2.5">
                     <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-1" />
@@ -1393,7 +1398,7 @@ export function DamodarDhamSite() {
               </ul>
               <button
                 type="button"
-                onClick={() => openBooking("standard-deluxe-ac")}
+                onClick={() => openBooking("standard")}
                 className="w-full rounded-lg gradient-saffron py-3.5 text-sm font-bold text-white shadow-gold hover:opacity-95 transition cursor-pointer"
               >
                 Open Reservation Window
@@ -1494,7 +1499,7 @@ export function DamodarDhamSite() {
             </a>
             <button
               type="button"
-              onClick={() => openBooking("temple-board")}
+              onClick={() => openBooking("standard")}
               className="h-11 rounded-lg gradient-saffron px-5 text-sm font-bold text-white shadow-gold active:scale-[0.98] transition cursor-pointer"
             >
               Reserve Now
@@ -1515,7 +1520,7 @@ export function DamodarDhamSite() {
         </a>
         <button
           type="button"
-          onClick={() => openBooking("temple-board")}
+          onClick={() => openBooking("standard")}
           className="inline-flex items-center gap-1.5 rounded-full gradient-saffron text-white border border-gold/40 px-4 py-2.5 text-xs font-bold shadow-xl hover:opacity-95 transition cursor-pointer tabular-nums"
         >
           Book · ₹{lowestRate.toLocaleString("en-IN")}+

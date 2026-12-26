@@ -37,10 +37,11 @@ interface BookingModalProps {
 }
 
 const DEFAULT_RATE_BY_ROOM: Record<RoomId, string> = {
-  "standard-deluxe-ac": "rate-standard-deluxe-ac",
-  "family-room": "rate-family-room",
-  "suite-2br": "rate-suite-2br",
-  "temple-board": "rate-temple-board",
+  standard: "rate-standard",
+  deluxe: "rate-deluxe",
+  "super-deluxe": "rate-super-deluxe",
+  suite: "rate-suite",
+  family: "rate-family",
 };
 
 export function BookingModal({
@@ -57,7 +58,7 @@ export function BookingModal({
   const [checkOut, setCheckOut] = useState(initialCheckOut);
   const [guests, setGuests] = useState(initialGuests);
   const [selectedRateId, setSelectedRateId] = useState<string>(
-    initialRateId || DEFAULT_RATE_BY_ROOM[initialRoomId] || "rate-standard-deluxe-ac"
+    initialRateId || DEFAULT_RATE_BY_ROOM[initialRoomId] || "rate-standard"
   );
   const [guestName, setGuestName] = useState("");
   const [guestPhone, setGuestPhone] = useState("");
@@ -71,7 +72,7 @@ export function BookingModal({
       setCheckOut(initialCheckOut);
       setGuests(initialGuests);
       setSelectedRateId(
-        initialRateId || DEFAULT_RATE_BY_ROOM[initialRoomId] || "rate-standard-deluxe-ac"
+        initialRateId || DEFAULT_RATE_BY_ROOM[initialRoomId] || "rate-standard"
       );
       setSubmittedRef(null);
     }
