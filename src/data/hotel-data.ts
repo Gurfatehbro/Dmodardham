@@ -1,4 +1,7 @@
 export const GOOGLE_MAPS_URL = "https://share.google/cEWQzKAGwgxkMvcsX";
+export const HOTEL_PHONE_DISPLAY = "+91 70026 05556";
+export const HOTEL_PHONE_HREF = "tel:+917002605556";
+export const HOTEL_WHATSAPP_URL = "https://wa.me/917002605556";
 
 export type RoomId =
   | "standard"

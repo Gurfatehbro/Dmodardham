@@ -18,6 +18,8 @@ import {
   Luggage,
   MapPin,
   Menu,
+  MessageCircle,
+  Phone,
   Quote,
   ShieldCheck,
   Sparkles,
@@ -39,6 +41,9 @@ import {
   FEATURED_REVIEWS,
   GALLERY_ITEMS,
   GOOGLE_MAPS_URL,
+  HOTEL_PHONE_DISPLAY,
+  HOTEL_PHONE_HREF,
+  HOTEL_WHATSAPP_URL,
   NEARBY_PLACES,
   RATING_BREAKDOWN,
   ROOM_TYPES,
@@ -183,6 +188,12 @@ export function DamodarDhamSite() {
               <Star className="h-3.5 w-3.5 fill-gold text-gold" />
               4.1 (1.9K Reviews)
             </span>
+            <a
+              href={HOTEL_PHONE_HREF}
+              className="inline-flex items-center gap-1 font-semibold text-white hover:text-gold-light transition tabular-nums"
+            >
+              <Phone className="h-3 w-3 text-gold" /> {HOTEL_PHONE_DISPLAY}
+            </a>
             <a
               href={GOOGLE_MAPS_URL}
               target="_blank"
@@ -1352,6 +1363,29 @@ export function DamodarDhamSite() {
               </div>
 
               <div className="surface-card rounded-xl p-4 flex items-start gap-3">
+                <Phone className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-bold text-foreground">Call / WhatsApp for Booking</p>
+                  <div className="mt-0.5 flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <a
+                      href={HOTEL_PHONE_HREF}
+                      className="font-semibold text-primary hover:underline tabular-nums"
+                    >
+                      {HOTEL_PHONE_DISPLAY}
+                    </a>
+                    <a
+                      href={HOTEL_WHATSAPP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:underline"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" /> Chat on WhatsApp
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div className="surface-card rounded-xl p-4 flex items-start gap-3">
                 <Clock className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                 <div>
                   <p className="font-bold text-foreground">Featured Stay Dates</p>
@@ -1362,14 +1396,22 @@ export function DamodarDhamSite() {
               </div>
             </div>
 
-            <a
-              href={GOOGLE_MAPS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg gradient-saffron px-6 py-3 text-sm font-bold text-white shadow-md hover:opacity-95 transition"
-            >
-              Open Directions in Google Maps <ExternalLink className="h-4 w-4" />
-            </a>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={HOTEL_PHONE_HREF}
+                className="inline-flex items-center gap-2 rounded-lg gradient-saffron px-6 py-3 text-sm font-bold text-white shadow-md hover:opacity-95 transition tabular-nums"
+              >
+                <Phone className="h-4 w-4" /> Call {HOTEL_PHONE_DISPLAY}
+              </a>
+              <a
+                href={GOOGLE_MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-gold/50 bg-card px-5 py-3 text-sm font-semibold text-foreground hover:bg-secondary transition"
+              >
+                Google Maps <ExternalLink className="h-4 w-4 text-primary" />
+              </a>
+            </div>
           </div>
 
           <div className="lg:col-span-6">
@@ -1379,7 +1421,7 @@ export function DamodarDhamSite() {
                   Online Room Reservation
                 </h3>
                 <p className="text-sm text-muted-foreground mt-1">
-                  Open the interactive booking window to compare Standard Room & Suite prices with live stay calculation.
+                  Open the interactive booking window to view all 5 room categories with live stay calculation.
                 </p>
               </div>
               <ul className="space-y-2.5 text-sm text-foreground/85">
@@ -1450,6 +1492,24 @@ export function DamodarDhamSite() {
             </h4>
             <ul className="space-y-2 text-xs text-white/75">
               <li>Rampura, Nathdwara, Rajasthan 313301</li>
+              <li>
+                <a
+                  href={HOTEL_PHONE_HREF}
+                  className="inline-flex items-center gap-1.5 font-semibold text-gold-light hover:underline tabular-nums"
+                >
+                  <Phone className="h-3.5 w-3.5" /> {HOTEL_PHONE_DISPLAY}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={HOTEL_WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-emerald-300 hover:underline"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" /> WhatsApp Booking Desk
+                </a>
+              </li>
               <li>Shrinathji Temple: 7 mins on foot</li>
               <li>Statue of Belief: 2 km (9 mins)</li>
               <li>State Highway 49: 1 km</li>
@@ -1489,6 +1549,13 @@ export function DamodarDhamSite() {
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <a
+              href={HOTEL_PHONE_HREF}
+              aria-label={`Call Damodar Dham at ${HOTEL_PHONE_DISPLAY}`}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-gold/50 bg-card text-primary active:scale-95 transition-transform"
+            >
+              <Phone className="h-4 w-4" />
+            </a>
+            <a
               href={GOOGLE_MAPS_URL}
               target="_blank"
               rel="noopener noreferrer"
@@ -1510,6 +1577,12 @@ export function DamodarDhamSite() {
 
       {/* Desktop Floating Quick Action Pill */}
       <div className="hidden sm:flex fixed bottom-5 right-5 z-30 items-center gap-2">
+        <a
+          href={HOTEL_PHONE_HREF}
+          className="inline-flex items-center gap-1.5 rounded-full bg-deep/95 text-gold-light border border-gold/50 px-4 py-2.5 text-xs font-bold shadow-xl hover:bg-black transition tabular-nums"
+        >
+          <Phone className="h-3.5 w-3.5" /> {HOTEL_PHONE_DISPLAY}
+        </a>
         <a
           href={GOOGLE_MAPS_URL}
           target="_blank"

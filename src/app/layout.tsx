@@ -132,6 +132,7 @@ const jsonLdHotel = {
   description:
     "Comfortable pilgrim and heritage stay in Rampura, Nathdwara, Rajasthan — 7 minutes on foot from Shrinathji Temple, 1 km from SH-49, and 2 km from Statue of Belief.",
   url: SITE_URL,
+  telephone: "+91-70026-05556",
   hasMap: GOOGLE_MAPS_URL,
   image: [
     `${SITE_URL}/images/damodar-dham-hero-hd.jpg`,

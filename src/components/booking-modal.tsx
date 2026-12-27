@@ -14,6 +14,8 @@ import {
   CheckCircle2,
   ExternalLink,
   MapPin,
+  MessageCircle,
+  Phone,
   ShieldCheck,
   Users,
 } from "lucide-react";
@@ -21,6 +23,9 @@ import { toast } from "sonner";
 import {
   ALL_PARTNER_RATES,
   GOOGLE_MAPS_URL,
+  HOTEL_PHONE_DISPLAY,
+  HOTEL_PHONE_HREF,
+  HOTEL_WHATSAPP_URL,
   ROOM_TYPES,
   type RoomId,
 } from "@/data/hotel-data";
@@ -186,12 +191,26 @@ export function BookingModal({
 
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <a
+                  href={HOTEL_PHONE_HREF}
+                  className="inline-flex items-center gap-2 rounded-lg gradient-saffron px-5 py-2.5 text-sm font-semibold text-white shadow-md hover:opacity-95 transition tabular-nums"
+                >
+                  <Phone className="h-4 w-4" /> Call {HOTEL_PHONE_DISPLAY}
+                </a>
+                <a
+                  href={HOTEL_WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-emerald-800 transition"
+                >
+                  <MessageCircle className="h-4 w-4" /> WhatsApp
+                </a>
+                <a
                   href={GOOGLE_MAPS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg gradient-saffron px-5 py-2.5 text-sm font-semibold text-white shadow-md hover:opacity-95 transition"
+                  className="inline-flex items-center gap-2 rounded-lg border border-gold/50 bg-background px-5 py-2.5 text-sm font-semibold text-foreground hover:bg-secondary transition"
                 >
-                  Open on Google Maps <ExternalLink className="h-4 w-4" />
+                  Google Maps <ExternalLink className="h-4 w-4" />
                 </a>
                 <button
                   type="button"
