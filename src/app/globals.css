@@ -38,6 +38,10 @@
 }
 
 :root {
+  --font-cinzel: "Cinzel", Georgia, serif;
+  --font-cormorant: "Cormorant Garamond", Georgia, serif;
+  --font-plus-jakarta: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-deva: "Tiro Devanagari Hindi", serif;
   --radius: 0.5rem;
   --background: oklch(98.8% 0.008 82);
   --foreground: oklch(21% 0.035 38);

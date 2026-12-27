@@ -1,10 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Cinzel,
-  Cormorant_Garamond,
-  Plus_Jakarta_Sans,
-  Tiro_Devanagari_Hindi,
-} from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
@@ -12,35 +6,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { FAQS, GOOGLE_MAPS_URL } from "@/data/hotel-data";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://damodardham.in";
-
-const cinzel = Cinzel({
-  variable: "--font-cinzel",
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800", "900"],
-  display: "swap",
-});
-
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const tiroDeva = Tiro_Devanagari_Hindi({
-  variable: "--font-deva",
-  subsets: ["devanagari", "latin"],
-  weight: ["400"],
-  display: "swap",
-});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -223,11 +188,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${cinzel.variable} ${cormorant.variable} ${plusJakarta.variable} ${tiroDeva.variable} scroll-smooth`}
-    >
+    <html lang="en" className="scroll-smooth">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdHotel) }}
