@@ -185,10 +185,6 @@ export function BookingModal({
                 </div>
               </div>
 
-              <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-foreground/90 max-w-md mx-auto">
-                Note: This demo portal records your inquiry summary locally. Use Google Maps below to contact the property directly or book via {activeRate.provider}.
-              </div>
-
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <a
                   href={HOTEL_PHONE_HREF}
